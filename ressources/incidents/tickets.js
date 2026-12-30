@@ -5,8 +5,32 @@ function failure(el,error){
   console.error(error);
   el.textContent='Chargement impossible. Contrôle la connexion puis recommence l’exercice.';
 }
+// La boîte de réception sert à consulter le signalement. Les réponses se font dans le ticket.
+function inbox(mail){
+  const host=document.querySelector('#courrier-accueil'), chapter=host.closest('details');
+  async function open(){
+    if(!chapter.open)return;
+    chapter.removeEventListener('toggle',open);
+    try{
+      const [{mountOutlook}]=await Promise.all([import(base+'src/outlook.js'),resource('src/outlook.css')]);
+      mountOutlook(host,{
+        account:{email:mail.to,username:mail.to},
+        avatar:{initials:'AR',fallbackUrl:'',alt:'Alex Riedones'},
+        messages:[mail],messageStore:'external'
+      });
+      host.querySelector('[data-message]').click();
+    }catch(error){
+      console.error(error);
+      host.style.whiteSpace='pre-line';
+      host.textContent=[mail.from,mail.date,mail.subject,'',mail.body].join('\\n');
+    }
+  }
+  chapter.addEventListener('toggle',open);
+  open();
+}
 async function course(){
-  const data=await QCMCore.load('qcm.json?v=200');
+  const data=await QCMCore.load('qcm.json?v=201');
+  inbox(data.assistance.mail);
   for(const host of document.querySelectorAll('.qcmcore-host')){
     QCMCore.bindDetails(host.closest('details.nested'),host,data,host.dataset.quizId);
   }

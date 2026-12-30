@@ -751,6 +751,16 @@
         ]
       }
     },
-    "retour": "Groupe Accueil rétabli dans les autorisations du dossier. Test de lecture et d’écriture réussi avec un compte du service."
+    "retour": "Groupe Accueil rétabli dans les autorisations du dossier. Test de lecture et d’écriture réussi avec un compte du service.",
+    "mail": {
+      "id": "accueil",
+      "folder": "inbox",
+      "from": "Léa Martin · Service Accueil",
+      "to": "assistance@cybernet.example",
+      "subject": "Accès au dossier partagé impossible",
+      "date": "24/12/2026 à 09:00",
+      "read": true,
+      "body": "Bonjour,\n\nDepuis ce matin, nous sommes quatre à ne plus pouvoir ouvrir le dossier partagé « Accueil ».\n\nUn message « Accès refusé » apparaît. Nous avons besoin de ce dossier pour recevoir les visiteurs.\n\nPouvez-vous nous aider ?\n\nMerci,\nLéa Martin"
+    }
   }
 }

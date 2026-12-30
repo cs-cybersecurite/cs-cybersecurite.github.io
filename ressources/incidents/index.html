@@ -51,8 +51,8 @@ table{min-width:440px}
 .restart{border:0;background:#1c64b4;color:#fff;font:inherit;padding:10px 14px;border-radius:8px;cursor:pointer;margin:14px 0 0}
 .time-note{font-weight:700;color:var(--muted);font-size:.9em}
 
-.incident-mail,.qualification-group{border:1px solid var(--line);border-radius:10px;padding:8px 15px;margin:12px 0}
-.incident-mail-head{font-weight:bold;border-bottom:1px solid var(--line);padding:6px 0}
+.qualification-group{border:1px solid var(--line);border-radius:10px;padding:8px 15px;margin:12px 0}
+
 .atelier{margin-bottom:20px}.atelier iframe{display:block;width:100%;border:0;min-height:180px}
 .guide{background:var(--fold);border-left:4px solid #3378bf;font-weight:bold;padding:10px;margin:12px 0;scroll-margin-top:85px}
 .chapter,.nested{overflow:clip}.guide{position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #0002;font-size:16px;line-height:1.35}.guide.ok{border-color:#23975b}.aide{font-size:.92em;color:var(--muted)}
@@ -60,6 +60,31 @@ table{min-width:440px}
 [hidden]{display:none!important}.outil,.diag-zone{scroll-margin-top:85px}
 @media(max-width:600px){.chapter>.fold-body,.nested>.inside{padding:10px}.nested>summary{padding:10px}.chapter>.fold-body{font-size:16px}}
 @media print{.nested,#incident-chapter-8,.foot{display:none!important}}
+
+/* Le marqueur natif suffit pour les exercices. */
+.nested>summary::after{content:none}
+main .diagcore__equipment-grid{display:flex;flex-wrap:wrap;gap:12px}
+main .diagcore--vertical .diagcore__choice{--dc-button:#1c64b4;--dc-button-hover:#154e8d;--dc-button-text:#fff}
+main .restart:hover{background:#154e8d}
+#incident-restart-investigation{margin:14px 0 18px}
+#courrier-accueil{margin-bottom:20px;overflow-wrap:anywhere}
+#courrier-accueil .ou-app,#courrier-accueil .ou-shell{min-height:0}
+#courrier-accueil :is(.ou-gear,.ou-folders,.ou-rail,.ou-reading-actions,.ou-desktop-filter,.ou-mobile-folders-toggle,.ou-search){display:none}
+#courrier-accueil .ou-avatar{margin-left:auto}
+#courrier-accueil .ou-reading{font-size:16px}
+#courrier-accueil .ou-letter{padding:18px 0 0;line-height:1.55}
+#courrier-accueil .ou-message time{position:static;font-size:12px;grid-column:2}
+#courrier-accueil .ou-message{display:grid;grid-template-columns:35px minmax(0,1fr);gap:8px;padding:14px}
+#courrier-accueil .ou-message :is(b,strong){white-space:normal;overflow-wrap:anywhere}
+#courrier-accueil .ou-from small{font-size:14px}
+@media(min-width:641px){#courrier-accueil .ou-list{width:33%;min-width:195px}}
+@media(prefers-color-scheme:dark){
+ #courrier-accueil .ou-app{--ou-text:#edf4fc;--ou-border:#41566d;--ou-bg:#162334;border-color:var(--ou-border)}
+ #courrier-accueil :is(.ou-list,.ou-reading,.ou-list-title,.ou-message){background:#192839;color:#edf4fc;border-color:#41566d}
+ #courrier-accueil .ou-message:is(.active,:hover){background:#263f59;color:#fff}
+ #courrier-accueil :is(.ou-message,.ou-from,.ou-list) :is(small,time){color:#c3d6e8}
+ #courrier-accueil .ou-message b{color:#a7d6ff}
+}
 </style></head><body><header class="cours-topbar"><div class="cours-topbar-inner"><h1>Gestion d'incidents</h1><nav class="cours-topbar-nav" aria-label="Navigation du cours"><a class="cours-icon" href="/" title="Retour au portail" aria-label="Retour au portail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></div></header><main><figure class="cours-illustration"><img src="gestion-incidents-v2.webp" alt="Illustration d'ouverture du cours" width="2048" height="683" loading="eager" decoding="async"></figure><details class="chapter"><summary>1. La gestion d'incidents</summary><div class="fold-body"><h3>Des incidents tous les jours</h3><p>Chaque jour, des utilisateurs signalent des problèmes informatiques : ordinateur, logiciel, réseau ou accès à un service.</p><p>Un technicien peut travailler pour une entreprise ou pour une société qui dépanne plusieurs clients. Les incidents arrivent toute la journée. Les techniciens doivent donc s'organiser, se partager le travail et suivre chaque problème jusqu'à sa résolution.</p><p><strong>La gestion d'incidents</strong>, c'est l'ensemble de ce travail pour rétablir les services informatiques.</p><div class="mini"><p>Pour chaque incident, le technicien doit :</p><ul><li>Comprendre le problème</li><li>Faire des tests pour chercher la cause</li><li>Réparer ou demander l'aide d'un spécialiste</li><li>Vérifier que le service fonctionne à nouveau</li><li>Noter les informations et les actions dans le ticket</li><li>Informer l'utilisateur</li></ul></div><h3>Des techniciens aux profils différents</h3><p>La gestion d'incidents est souvent un premier métier après un Bac Pro informatique. On la retrouve aussi chez des techniciens Bac +2 et des ingénieurs.</p><p>Les incidents sont répartis selon les <strong>compétences</strong> de chacun. Le diplôme compte, mais aussi l'expérience et la spécialisation. Un technicien expérimenté dans un domaine peut aider un collègue plus diplômé.</p><h3>Diagnostiquer et suivre</h3><p><strong>Le diagnostic</strong>, c'est chercher la cause d'un incident, faire des tests et trouver comment rétablir le service. C'est la plus grande partie du travail.</p><p><strong>Le ticket</strong>, c'est une fiche de suivi. On y note le problème, les tests et les actions réalisées. Il permet aux techniciens de se répartir les incidents et de savoir où en est chaque intervention. Le service utilise un gestionnaire de tickets.</p><p>Dans ce cours, on commence par la partie la plus simple : le ticket. Ensuite, on apprend à réaliser un diagnostic.</p>
 <h3>Qui fait quoi ?</h3><div class="qualification-group">
 <p><strong>N0, accueil.</strong> La personne de permanence écoute, recherche un ticket existant et enregistre la demande. Plusieurs personnes peuvent se relayer. Cette fonction temporaire ne figure pas dans la liste des niveaux de technicien.</p>
@@ -169,14 +194,14 @@ table{min-width:440px}
 <p class="aide">Tu joues le rôle d’Alex Riedones, technicien N1. Sur petit écran, fais défiler les tableaux horizontalement. Chaque exercice est indépendant. Si tu actualises la page, tu perds tes essais.</p>
 <div class="guide" role="status">Chargement du gestionnaire…</div>
 <div class="outil"></div><button class="restart reset" type="button">Recommencer cet exercice</button></section><div class="qcmcore-host" data-quiz-id="chapitre-5">Chargement du questionnaire…</div></div></details></div></details>
-<details class="chapter" id="incident-chapter-8" data-coursprint-exclude><summary>8. Diagnostic professionnel <svg class="diagnostic-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18a2.1 2.1 0 0 0 3 3l5.7-5.7a4.5 4.5 0 0 0 6-6l-2.9 2.9-3-3z"/></svg></summary><div class="fold-body"><div class="incident-mail" aria-label="Message signalant l'incident"><div class="incident-mail-head">✉ &nbsp;Outlook · Message reçu</div><div class="incident-mail-body"><p class="incident-mail-meta"><strong>De :</strong> Léa Martin · Service Accueil<br><strong>Objet :</strong> Accès au dossier partagé impossible</p><p>Bonjour,</p><p>Depuis ce matin, nous sommes quatre à ne plus pouvoir ouvrir le dossier partagé « Accueil ».</p><p>Un message « Accès refusé » apparaît. Nous avons besoin de ce dossier pour recevoir les visiteurs.</p><p>Pouvez-vous nous aider ?</p><p>Merci,<br>Léa Martin</p></div></div><section class="atelier" data-lab="8"><h3>Dans le gestionnaire de tickets</h3><p>Le 24/12/2026 à 09:00, enregistre cet email. Le dossier est hébergé sur SRV01. Le service doit accueillir les visiteurs dès 09:10. Traite le ticket jusqu’à sa clôture.</p>
+<details class="chapter" id="incident-chapter-8" data-coursprint-exclude><summary>8. Diagnostic professionnel <svg class="diagnostic-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18a2.1 2.1 0 0 0 3 3l5.7-5.7a4.5 4.5 0 0 0 6-6l-2.9 2.9-3-3z"/></svg></summary><div class="fold-body"><div id="courrier-accueil" aria-label="Email de Léa Martin">Chargement du message…</div><section class="atelier" data-lab="8"><h3>Dans le gestionnaire de tickets</h3><p>Le 24/12/2026 à 09:00, enregistre cet email. Le dossier est hébergé sur SRV01. Le service doit accueillir les visiteurs dès 09:10. Traite le ticket jusqu’à sa clôture.</p>
 <p class="aide">Tu joues le rôle d’Alex Riedones, technicien N1. Sur petit écran, fais défiler les tableaux horizontalement. Chaque exercice est indépendant. Si tu actualises la page, tu perds tes essais.</p>
 <div class="guide" role="status">Chargement du gestionnaire…</div>
-<div class="outil"></div><button class="restart reset" type="button">Recommencer cet exercice</button></section></div></details><footer class="foot">Version 2.0.0</footer></main>
+<div class="outil"></div><button class="restart reset" type="button">Recommencer cet exercice</button></section></div></details><footer class="foot">Version 2.0.1</footer></main>
 <link rel="stylesheet" href="../qcmcore/v1/qcmcore.css?v=101">
 <link rel="stylesheet" href="https://chaoli22000bzh.github.io/diagcore/v1.3/diagcore.css">
 <script src="../qcmcore/v1/qcmcore.js?v=101"></script>
 <script src="https://chaoli22000bzh.github.io/diagcore/v1.3/diagcore.js"></script>
 <script src="scenarios-diagnostic.js?v=200"></script>
 <script>(function(){for(const id of ['investigation','final']){const target=document.getElementById('incident-diag-'+id);if(!target)continue;if(!window.DiagCore||!window.INCIDENTS_SCENARIOS){target.textContent='Diagnostic indisponible.';continue;}const app=DiagCore.mount(target,INCIDENTS_SCENARIOS[id],{mode:'vertical'});document.getElementById('incident-restart-'+id)?.addEventListener('click',()=>{if(id==='investigation')window.resetIncidentInvestigation?.();app.restart();target.scrollIntoView({block:'start',behavior:'instant'});});}})();</script><script src="../coursprint/v1/coursprint.js?v=200"></script><script>CoursPrint.init({toolbar:"header .cours-topbar-nav",content:"main",title:"Gestion d'incidents"});const cpNav=document.querySelector('header .cours-topbar-nav');const cpHome=cpNav?.querySelector('a[href="/"]');const cpButton=cpNav?.querySelector('.coursprint-button');if(cpHome&&cpButton)cpNav.insertBefore(cpButton,cpHome);</script>
-<script type="module" src="tickets.js?v=200"></script></body></html>
+<script type="module" src="tickets.js?v=201"></script></body></html>
