@@ -222,7 +222,7 @@
       "questions": [
         {
           "id": "d3-4-1",
-          "text": "Tu sais qu'un pare-feu bloque une application, mais tu n'as pas le droit de modifier ses règles. Que fais-tu ?",
+          "text": "Tu sais qu'un firewall bloque une application, mais tu n'as pas le droit de modifier ses règles. Que fais-tu ?",
           "answers": [
             {
               "id": "a",
@@ -381,7 +381,7 @@
           "answers": [
             {
               "id": "a",
-              "text": "J'envoie une demande de validation. Il pourra tester à son retour."
+              "text": "Je lui explique la réparation et lui demande un test à sa prise de poste."
             },
             {
               "id": "b",
@@ -393,7 +393,7 @@
             }
           ],
           "correctAnswerId": "a",
-          "explanation": "Une demande de validation permet à l'utilisateur de tester plus tard. La clôture suit ensuite les règles du service.",
+          "explanation": "L’utilisateur peut répondre plus tard. Ton test permet de signaler la résolution. Attends sa confirmation avant de clôturer dans cet exercice.",
           "hint": "Il peut tester plus tard sans que le technicien soit présent au même moment."
         }
       ]
@@ -406,110 +406,351 @@
       "questions": [
         {
           "id": "suivi-1",
-          "text": "Après un redémarrage, le logiciel de facturation ne s'ouvre toujours pas. Le technicien veut noter ce résultat. Que choisit-il ?",
+          "text": "Le ticket est attribué à Alex. Il reste Nouveau. Pourquoi ?",
           "answers": [
             {
-              "id": "a",
-              "text": "Créer une tâche"
+              "id": "0",
+              "text": "Alex n’a pas encore commencé l’intervention."
             },
             {
-              "id": "b",
-              "text": "Ajouter un suivi"
+              "id": "1",
+              "text": "Le demandeur doit accepter Alex."
             },
             {
-              "id": "c",
-              "text": "Ajouter une solution"
+              "id": "2",
+              "text": "La priorité est trop faible."
             }
           ],
-          "correctAnswerId": "b",
-          "explanation": "Un suivi permet de garder les résultats des vérifications, sans organiser une nouvelle intervention.",
-          "hint": "Il veut conserver une observation, pas planifier un travail."
+          "correctAnswerId": "0",
+          "explanation": "L’attribution désigne le titulaire. Prendre en charge lance l’intervention, quelle que soit la priorité.",
+          "hint": "Distingue le rôle du technicien et celui du demandeur."
         },
         {
           "id": "suivi-2",
-          "text": "Une intervention sur un serveur doit avoir lieu après le départ des salariés, à 19 h. Comment l'organiser ?",
+          "text": "La salle est inaccessible jusqu’à 14:00. Quel motif permet à un collègue de reprendre le travail ?",
           "answers": [
             {
-              "id": "a",
-              "text": "Ajouter un suivi sans horaire"
+              "id": "0",
+              "text": "Salle B12 occupée. Accès prévu le 24/12/2026 à 14:00 avec Sam."
             },
             {
-              "id": "b",
-              "text": "Créer une tâche planifiée à 19 h"
+              "id": "1",
+              "text": "En attente depuis ce matin."
             },
             {
-              "id": "c",
-              "text": "Ajouter une solution avant l'intervention"
+              "id": "2",
+              "text": "Intervention à terminer en B12."
             }
           ],
-          "correctAnswerId": "b",
-          "explanation": "La tâche précise le travail, le technicien chargé de l'effectuer et éventuellement la date prévue.",
-          "hint": "Il faut organiser une action à réaliser plus tard."
+          "correctAnswerId": "0",
+          "explanation": "Le lieu seul ou l’heure de début ne suffisent pas. Précise le blocage et le rendez-vous.",
+          "hint": "Distingue le rôle du technicien et celui du demandeur."
         },
         {
           "id": "suivi-3",
-          "text": "Le service d'impression a été redémarré. Une page de test s'imprime correctement. Quelle action décrit la réparation ?",
+          "text": "La pièce manque. Tu mets le ticket en attente. Que devient le technicien ?",
           "answers": [
             {
-              "id": "a",
-              "text": "Créer une autre tâche pour redémarrer le service"
+              "id": "0",
+              "text": "Il peut commencer une autre intervention."
             },
             {
-              "id": "b",
-              "text": "Ajouter seulement le résultat du premier appel"
+              "id": "1",
+              "text": "Il reste occupé jusqu’à la livraison."
             },
             {
-              "id": "c",
-              "text": "Ajouter une solution avec la réparation et le test réussi"
+              "id": "2",
+              "text": "Il perd automatiquement le ticket."
             }
           ],
-          "correctAnswerId": "c",
-          "explanation": "La solution décrit ce qui a permis de résoudre la panne. Elle est différente de la tâche ou d'un simple suivi.",
-          "hint": "La panne a été réparée."
+          "correctAnswerId": "0",
+          "explanation": "L’attente libère le technicien. Le ticket reste attribué.",
+          "hint": "Distingue le rôle du technicien et celui du demandeur."
         },
         {
           "id": "suivi-4",
-          "text": "Une panne d'impression revient, mais le ticket précédent est fermé. Que fait le technicien ?",
+          "text": "Tu veux conserver les résultats détaillés des tests pour tes collègues. Quelle action choisis-tu ?",
           "answers": [
             {
-              "id": "a",
-              "text": "Il modifie la solution de l'ancien ticket"
+              "id": "0",
+              "text": "Ajouter une note technique"
             },
             {
-              "id": "b",
-              "text": "Il crée un nouveau ticket en rappelant le numéro de l'ancien"
+              "id": "1",
+              "text": "Répondre au demandeur"
             },
             {
-              "id": "c",
-              "text": "Il marque l'ancienne tâche « à faire »"
+              "id": "2",
+              "text": "Mettre en attente"
             }
           ],
-          "correctAnswerId": "b",
-          "explanation": "Dans notre procédure de support, un ticket fermé n'est pas rouvert. Le nouveau ticket peut faire référence à l'ancien.",
-          "hint": "Le ticket précédent est terminé."
+          "correctAnswerId": "0",
+          "explanation": "Une réponse est adressée à l’utilisateur. Le motif d’attente explique un blocage. La note garde les tests pour l’équipe.",
+          "hint": "Distingue le rôle du technicien et celui du demandeur."
         },
         {
           "id": "suivi-5",
-          "text": "Après réparation et vérification, le technicien ajoute une solution dans GLPI. Que se passe-t-il normalement ?",
+          "text": "Tu as réparé et testé le poste. L’utilisateur doit encore confirmer. Quel état convient ?",
           "answers": [
             {
-              "id": "a",
-              "text": "Le ticket est immédiatement et définitivement fermé."
+              "id": "0",
+              "text": "Résolu"
             },
             {
-              "id": "b",
-              "text": "Le ticket devient résolu ; l'utilisateur peut approuver ou refuser la solution."
+              "id": "1",
+              "text": "Clôturé"
             },
             {
-              "id": "c",
-              "text": "Une demande de validation doit obligatoirement être envoyée au responsable."
+              "id": "2",
+              "text": "Nouveau"
             }
           ],
-          "correctAnswerId": "b",
-          "explanation": "Ajouter une solution fait passer le ticket à Résolu. Son approbation par le demandeur permet ensuite sa fermeture, selon le fonctionnement configuré.",
-          "hint": "Résolu et Fermé ne sont pas le même état."
+          "correctAnswerId": "0",
+          "explanation": "La réparation est terminée. Dans ce scénario, la confirmation reste nécessaire pour clôturer.",
+          "hint": "Distingue le rôle du technicien et celui du demandeur."
         }
       ]
     }
-  ]
+  ],
+  "assistance": {
+    "date": "2026-12-24T09:00:00+01:00",
+    "users": [
+      {
+        "id": "user-1",
+        "label": "Alex Riedones",
+        "kind": "user",
+        "active": true,
+        "supportLevel": 1
+      },
+      {
+        "id": "user-2",
+        "label": "Inès Roy",
+        "kind": "user",
+        "active": true,
+        "supportLevel": 0
+      },
+      {
+        "id": "user-3",
+        "label": "Nora Diallo",
+        "kind": "user",
+        "active": true,
+        "supportLevel": 2
+      },
+      {
+        "id": "user-4",
+        "label": "Léa Martin",
+        "kind": "user",
+        "active": true,
+        "supportLevel": 0
+      },
+      {
+        "id": "user-5",
+        "label": "Sam Petit",
+        "kind": "user",
+        "active": true,
+        "supportLevel": 0
+      },
+      {
+        "id": "user-6",
+        "label": "Lina David",
+        "kind": "user",
+        "active": true,
+        "supportLevel": 1
+      },
+      {
+        "id": "user-7",
+        "label": "Hugo Morin",
+        "kind": "user",
+        "active": true,
+        "supportLevel": 2
+      }
+    ],
+    "assets": [
+      {
+        "id": "asset-1",
+        "label": "PC12",
+        "user": "user-2"
+      },
+      {
+        "id": "asset-2",
+        "label": "IMP01",
+        "user": null
+      },
+      {
+        "id": "asset-3",
+        "label": "SRV01",
+        "user": null
+      },
+      {
+        "id": "asset-4",
+        "label": "PC18",
+        "user": "user-5"
+      },
+      {
+        "id": "asset-5",
+        "label": "PC07",
+        "user": "user-4"
+      },
+      {
+        "id": "asset-6",
+        "label": "ÉCRAN12",
+        "user": "user-2"
+      }
+    ],
+    "categories": [
+      {
+        "id": "materiel",
+        "label": "Matériel"
+      },
+      {
+        "id": "logiciel",
+        "label": "Logiciels"
+      },
+      {
+        "id": "acces",
+        "label": "Accès"
+      },
+      {
+        "id": "impression",
+        "label": "Impression"
+      }
+    ],
+    "tickets": {
+      "pdf": {
+        "title": "PDF illisible sur PC12",
+        "description": "Le lecteur se ferme dès que j’ouvre un PDF. Je peux travailler sur un autre poste.",
+        "requester": "user-2",
+        "asset": "asset-1",
+        "category": "logiciel",
+        "type": "Incident",
+        "source": "s1",
+        "urgency": 1,
+        "impact": 1,
+        "assignee": "user-6"
+      },
+      "print": {
+        "title": "Bourrage sur IMP01",
+        "description": "Le papier est coincé. Le service peut utiliser une autre imprimante.",
+        "requester": "user-5",
+        "asset": "asset-2",
+        "category": "impression",
+        "type": "Incident",
+        "source": "s1",
+        "urgency": 2,
+        "impact": 2,
+        "assignee": null
+      },
+      "urgent": {
+        "title": "Dossier partagé inaccessible",
+        "description": "Toute l’équipe doit déposer ses dossiers avant 09:15. Aucun autre accès.",
+        "requester": "user-4",
+        "asset": "asset-3",
+        "category": "acces",
+        "type": "Incident",
+        "source": "s1",
+        "urgency": 3,
+        "impact": 2,
+        "assignee": null
+      },
+      "app": {
+        "title": "Logiciel de caisse bloqué",
+        "description": "Les deux caisses sont bloquées. Des clients attendent.",
+        "requester": "user-5",
+        "asset": "asset-4",
+        "category": "logiciel",
+        "type": "Incident",
+        "source": "s1",
+        "urgency": 3,
+        "impact": 2,
+        "assignee": null
+      },
+      "incomplet": {
+        "title": "Impossible de lancer le logiciel de vente",
+        "description": "Sam Petit appelle. Le logiciel fonctionnait hier. Seul PC18 est bloqué. Sam doit facturer dans dix minutes. Aucun autre poste libre."
+      },
+      "rights": {
+        "title": "Refus d’accès au planning",
+        "description": "Le planning partagé affiche « Accès refusé ». Les autres dossiers sont accessibles depuis PC18.",
+        "requester": "user-5",
+        "asset": "asset-3",
+        "category": "acces",
+        "type": "Incident",
+        "source": "s1",
+        "urgency": 2,
+        "impact": 1,
+        "assignee": "user-1"
+      },
+      "screen": {
+        "title": "Écran noir au démarrage",
+        "description": "Le voyant de mon écran est allumé. Aucune image ne s’affiche.",
+        "requester": "user-2",
+        "asset": "asset-6",
+        "category": "materiel",
+        "type": "Incident",
+        "source": "s1",
+        "urgency": 2,
+        "impact": 1,
+        "assignee": "user-1"
+      }
+    },
+    "exercises": {
+      "1": [
+        "pdf",
+        "print"
+      ],
+      "2": [
+        "pdf",
+        "urgent",
+        "print",
+        "app"
+      ],
+      "3": [
+        "incomplet"
+      ],
+      "5": [
+        "print"
+      ],
+      "6": [
+        "rights",
+        "pdf"
+      ],
+      "7": [
+        "screen"
+      ],
+      "8": []
+    },
+    "dialogues": {
+      "7": {
+        "requester": "user-2",
+        "asset": "asset-6",
+        "type": "Incident",
+        "steps": [
+          {
+            "kind": "question",
+            "days": 1,
+            "text": "Bonjour, je suis de retour. Quel test dois-je faire ? Merci, Inès."
+          },
+          {
+            "kind": "confirm",
+            "days": 1,
+            "text": "J’ai redémarré le poste. L’image reste stable. Merci !"
+          }
+        ]
+      },
+      "8": {
+        "requester": "user-4",
+        "asset": "asset-3",
+        "type": "Incident",
+        "afterRevision": 0,
+        "steps": [
+          {
+            "kind": "confirm",
+            "days": 1,
+            "text": "Bonjour, nous avons tous les quatre ouvert le dossier Accueil et enregistré un document. Merci !"
+          }
+        ]
+      }
+    },
+    "retour": "Groupe Accueil rétabli dans les autorisations du dossier. Test de lecture et d’écriture réussi avec un compte du service."
+  }
 }

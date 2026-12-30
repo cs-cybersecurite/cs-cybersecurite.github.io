@@ -7,12 +7,12 @@ const scenarios={
 qualification:{...common,title:'Que faut-il vérifier ?',minimumChecks:2,groups:[
 {title:'Signalement',checks:[{id:'users',label:'Combien de personnes sont touchées ?',observation:'Tout le service comptabilité, soit 18 personnes, ne peut plus utiliser le logiciel.'},{id:'delay',label:'Quel est le délai ?',observation:'La clôture comptable est attendue cet après-midi.'}]},
 {title:'Contexte',checks:[{id:'scope',label:'Le problème concerne-t-il un seul PC ?',observation:'Le même message apparaît sur plusieurs postes.'}]}
-],hypotheses:[{label:'Impact élevé et urgence à évaluer rapidement',correct:true,requiredChecks:['users','delay'],feedback:'Oui. Plusieurs salariés sont bloqués et une échéance approche.',prematureFeedback:'Il faut connaître les personnes concernées et le délai.'},{label:'Incident sans impact, à reporter à la semaine prochaine',correct:false,feedback:'Plusieurs utilisateurs sont empêchés de travailler.'},{label:'Simple demande de matériel',correct:false,feedback:'Un service utilisé habituellement ne fonctionne plus.'}],
+],hypotheses:[{label:'Impact important et urgence élevée',correct:true,requiredChecks:['users','delay'],feedback:'Oui. Plusieurs salariés sont bloqués et une échéance approche.',prematureFeedback:'Il faut connaître les personnes concernées et le délai.'},{label:'Incident sans impact, à reporter à la semaine prochaine',correct:false,feedback:'Plusieurs utilisateurs sont empêchés de travailler.'},{label:'Simple demande de matériel',correct:false,feedback:'Un service utilisé habituellement ne fonctionne plus.'}],
 correction:{title:'Que proposes-tu ?',label:'Enregistrer un incident prioritaire selon la matrice du service',requiredChecks:['users','delay'],observation:'Le ticket indique le service touché, l’échéance et les symptômes.'},
 verification:{title:'Que contrôler ?',label:'Vérifier que le ticket reflète bien impact et urgence',check:()=>true,observation:'Qualification cohérente et traçable.'},success:'La qualification est étayée par des faits.'},
 investigation:{...common,title:'Où commencer les contrôles ?',minimumChecks:2,
  workTitle:'Poursuivre le diagnostic et les essais',
- workPrompt:'Observe les résultats. Tu peux essayer une autre méthode puis effectuer de nouveaux contrôles.',
+ workPrompt:'Compare les résultats. Tu peux essayer une autre méthode puis effectuer de nouveaux contrôles.',
  interventionTitle:'Essais possibles',closeLabel:'Terminer le diagnostic',
  groups:[
   {title:'Utilisateur',checks:[
@@ -64,7 +64,7 @@ final:{...common,title:'Où veux-tu intervenir ?',minimumChecks:3,
  interventionTitle:'Actions professionnelles',closeLabel:'Terminer le diagnostic',
  groups:[
   {title:'Utilisateur',checks:[
-   {id:'message',label:'Lire le signalement',observation:'À 9 h, quatre personnes de l’accueil ne peuvent plus ouvrir le dossier partagé « Accueil ». Un message indique « Accès refusé ». Elles ont besoin du dossier pour recevoir les visiteurs.'},
+   {id:'message',label:'Lire le signalement',observation:'Le 24/12/2026 à 09:00, quatre personnes de l’accueil ne peuvent plus ouvrir le dossier partagé « Accueil ». Un message indique « Accès refusé ». Elles ont besoin du dossier pour recevoir les visiteurs.'},
    {id:'who',label:'Demander qui est touché',observation:'Quatre personnes du même service. Les autres services accèdent à leurs dossiers.'}
   ]},
   {title:'Poste',checks:[
@@ -92,7 +92,7 @@ final:{...common,title:'Où veux-tu intervenir ?',minimumChecks:3,
  ],
  interventions:[
   {id:'record',label:'Consigner les résultats utiles au ticket',execute:()=>({
-   executed:true,changed:false,observation:'Les constats sont prêts pour le suivi : quatre utilisateurs touchés, autre partage accessible, groupe Accueil absent des autorisations.'
+   executed:true,changed:false,observation:'Les constats sont prêts pour la note technique : quatre utilisateurs touchés, autre partage accessible, groupe Accueil absent des autorisations.'
   })},
   {id:'handoff',label:'Préparer la transmission au spécialiste systèmes',execute:()=>({
    executed:true,changed:false,observation:'L’intervention sur les droits doit être confiée à un administrateur habilité. La transmission sera enregistrée dans le ticket après le diagnostic.'
@@ -105,7 +105,7 @@ final:{...common,title:'Où veux-tu intervenir ?',minimumChecks:3,
   return {allowed:recorded&&handedOff&&checked,
    feedback:'Complète les constats, prépare la transmission et confirme les autorisations avant de terminer le diagnostic.'};
  },
- success:'Diagnostic terminé. L’incident n’est pas réparé : ajoute maintenant le suivi au ticket, puis organise l’intervention du spécialiste.'
+ success:'Diagnostic terminé. L’incident n’est pas réparé : ajoute une note technique au ticket puis escalade vers un N2 disponible.'
 }
 };
 window.INCIDENTS_SCENARIOS=scenarios;
